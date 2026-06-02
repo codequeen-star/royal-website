@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Explore Hostels</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Segoe UI', sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+background:#000;
+}
+
+.navbar-brand{
+color:#fff;
+font-weight:600;
+}
+
+.nav-link{
+color:#ddd !important;
+}
+
+.nav-link:hover{
+color:#60a5fa !important;
+}
+
+/* HEADING */
+.page-header{
+background: #60a5fa;
+color:#0e0d0d;
+padding:60px 0;
+text-align:center;
+}
+
+/* CARDS */
+.hostel-card{
+border:none;
+border-radius:10px;
+overflow:hidden;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.hostel-card img{
+height:220px;
+object-fit:cover;
+}
+
+.hostel-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hostel-card h6{
+color:#60a5fa;
+font-weight:bold;
+}
+
+.btn-warning{
+border-radius:30px;
+}
+.signup-btn{
+  background: #60a5fa;
+  color: #000 !important;
+  padding: 6px  15px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.signup-btn:hover{
+  background: #3b82f6;
+  color: #000 !important;
+}
+/* PROFILE DROPDOWN */
+.dropdown-menu{
+  border-radius: 10px;
+  padding: 10px 0;
+}
+
+.dropdown-item{
+  font-weight: 500;
+}
+
+.dropdown-item:hover{
+  background: #60a5fa;
+  color: #000;
+}
+/* FOOTER */
+.footer-section{
+  background:#111;
+  color:#ccc;
+  padding:50px 0 20px;
+}
+
+/* LEFT COLUMN */
+.footer-section .col-md-4:first-child{
+  text-align:left;
+}
+
+/* CENTER COLUMN */
+.footer-section .col-md-4:nth-child(2){
+  text-align:center;
+}
+
+/* RIGHT COLUMN */
+.footer-section .col-md-4:last-child{
+  padding-left:40px;
+}
+
+/* Intro (center wala) */
+.footer-section .col-md-4:first-child{
+  padding-right:40px;
+}
+
+
+/* Links (left wala) */
+.footer-section .col-md-4:nth-child(2){
+  text-align: left;
+  padding: 0 40px;
+}
+.footer-links{
+  list-style: disc;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li{
+  margin-bottom: 8px;
+}
+
+.footer-links li a{
+  text-decoration: disc;
+  color: #ccc;
+}
+
+.footer-links li a:hover{
+  color: #60a5fa;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+<a class="navbar-brand">Girls Hostel</a>
+
+<button class="navbar-toggler text-white" data-bs-toggle="collapse" data-bs-target="#menu">☰</button>
+
+<div class="collapse navbar-collapse justify-content-end" id="menu">
+<ul class="navbar-nav ms-auto gap-3">
+
+<a class="nav-link " href="index.html">Home</a>
+<li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+<li class="nav-item"><a class="nav-link" href="booking.html">Booking</a></li>
+<a class="nav-link" href="index.html#about">About</a>
+
+<li class="nav-item"><a class="nav-link active" href="hostels.html">ALL Hostels</a></li>
+<a class="nav-link" href="index.html#contact">Contact</a>
+
+<!-- LOGIN -->
+<li class="nav-item" id="loginNav">
+    <a class="nav-link" href="login.html">Login</a>
+</li>
+
+<!--  SIGNUP -->
+<li class="nav-item" id="signupNav">
+    <a class="nav-link signup-btn" href="signup.html">Signup</a>
+</li>
+</li>
+<li class="nav-item dropdown" id="profileNav" style="display:none;">
+    
+    <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+        👤 <span id="navUserName">User</span>
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end">
+       <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+</li>
+<li class="nav-item" id="logoutNav" style="display:none;">
+</li>
+
+</ul>
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- HEADER -->
+<section class="page-header">
+<h1>Explore Girls Hostels in Faisalabad</h1>
+<p>Find the best hostels with comfort & safety</p>
+</section>
+
+<!-- HOSTEL CARDS -->
+<section class="container my-5">
+<div class="row g-4">
+
+<!-- CARD 1 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/card 1.jpg">
+<div class="card-body">
+<h5>Royal Girls Hostel</h5>
+<p>📍 Near GC University, Faisalabad</p>
+<h6>PKR 12,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/card2.jpg">
+<div class="card-body">
+<h5>Comfort Stay Hostel</h5>
+<p>📍 D Ground, Faisalabad</p>
+<h6>PKR 10,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/card3.avif">
+<div class="card-body">
+<h5>Safe Home Hostel</h5>
+<p>📍 Madina Town, Faisalabad</p>
+<h6>PKR 11,500 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 4 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/card4.avif">
+<div class="card-body">
+<h5>City Girls Hostel</h5>
+<p>📍 Jinnah Colony, Faisalabad</p>
+<h6>PKR 9,500 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 5 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/card5.avif">
+<div class="card-body">
+<h5>Luxury Stay Hostel</h5>
+<p>📍 Canal Road, Faisalabad</p>
+<h6>PKR 15,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 6 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/card7.avif">
+<div class="card-body">
+<h5>Peace Hostel</h5>
+<p>📍 Peoples Colony, Faisalabad</p>
+<h6>PKR 8,500 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 7 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/card 8.avif">
+<div class="card-body">
+<h5>Green View Hostel</h5>
+<p>📍 Satiana Road, Faisalabad</p>
+<h6>PKR 13,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 8 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/rep1.avif">
+<div class="card-body">
+<h5>Comfort Zone Hostel</h5>
+<p>📍 Kohinoor City, Faisalabad</p>
+<h6>PKR 14,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 9 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/rep3.avif">
+<div class="card-body">
+<h5>Smart Living Hostel</h5>
+<p>📍 Susan Road, Faisalabad</p>
+<h6>PKR 12,500 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+</div>
+</div>
+</div>
+<!-- CARD 10 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/star.jpg">
+<div class="card-body">
+<h5>Star Girls Hostel</h5>
+<p>📍 Gulberg, Faisalabad</p>
+<h6>PKR 11,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+
+</div>
+</div>
+</div>
+<!-- CARD 11 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/bright future.jpg">
+<div class="card-body">
+<h5>Bright Future Hostel</h5>
+<p>📍 Sargodha Road, Faisalabad</p>
+<h6>PKR 13,500 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">View Details</button>
+
+</div>
+</div>
+</div>
+<!-- CARD 12 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/dream stay.jpg">
+<div class="card-body">
+<h5>Dream Stay Hostel</h5>
+<p>📍 Eden Valley, Faisalabad</p>
+<h6>PKR 14,500 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">
+View Details
+</button>
+</div>
+</div>
+</div>
+<!-- CARD 13 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/sunrise.jpg">
+<div class="card-body">
+<h5>Sunrise Girls Hostel</h5>
+<p>📍 Peoples Colony, Faisalabad</p>
+<h6>PKR 9,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">
+View Details
+</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 14 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/modern.jpg">
+<div class="card-body">
+<h5>Modern Living Hostel</h5>
+<p>📍 Millat Road, Faisalabad</p>
+<h6>PKR 16,000 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">
+View Details
+</button>
+</div>
+</div>
+</div>
+
+<!-- CARD 15 -->
+<div class="col-md-4">
+<div class="card hostel-card">
+<img src="image/comfort.jpg">
+<div class="card-body">
+<h5>Comfort Girls Residence</h5>
+<p>📍 Abdullahpur, Faisalabad</p>
+<h6>PKR 10,500 / Month</h6>
+<button class="btn btn-primary w-100 view-btn">
+View Details
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container-fluid px-5">
+    <div class="row justify-content-between align-items-start">
+
+      <!-- LEFT SIDE -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">Girls Hostel</h5>
+        <p>Find safe, comfortable and affordable hostels in Faisalabad. We ensure best living experience for students.</p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">Contact Info</h5>
+        <p>📍 Faisalabad, Pakistan</p>
+        <p>📞 +92 300 1234567</p>
+        <p>✉️ info@girlshostel.com</p>
+      </div>
+
+    </div>
+
+    <hr style="border-color:#444;">
+
+    <div class="text-center">
+      <p class="mb-0">© 2026 Girls Hostel Booking. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

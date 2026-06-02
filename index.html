@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Girls Hostel Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css">
+
+<style>
+  /* SMOOTH SCROLL */
+html{
+scroll-behavior:smooth;
+}
+
+/* BODY */
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+}
+
+/* NAVBAR FIXED */
+.navbar-brand{
+    color:#f7efef !important;
+    font-size:24px;
+    font-weight:700;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.navbar-brand:hover{
+    color:#60a5fa !important;
+}
+.navbar{
+    background:#000 !important;
+}
+.navbar-brand{
+color:#fff;
+font-size:24px;
+font-weight:600;
+}
+
+.navbar-nav .nav-item{
+  margin-left: 15px;
+}
+.navbar-nav .nav-item:first-child{
+  margin-left: 0;
+}
+
+
+.nav-link{
+  color: #ddd !important;
+  margin: 0;
+}
+
+.nav-link:hover{
+color:#60a5fa !important;
+}
+
+/* HERO SLIDER */
+.hero-slide{
+height:100vh;
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+position:relative;
+}
+
+.hero-slide::before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+/* HERO TEXT */
+.hero-content{
+position:absolute;
+top:35%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+color:white;
+z-index:2;
+}
+
+.hero-content h1{
+font-size:55px;
+font-weight:bold;
+}
+
+.hero-content p{
+font-size:18px;
+color:#ddd;
+}
+
+/* BUTTONS */
+.btn-custom{
+border-radius:30px;
+padding:12px 25px;
+margin:10px;
+}
+
+/* BOOKING BOX */
+.booking-box{
+position:absolute;
+bottom:60px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(0,0,0,0.7);
+padding:20px;
+border-radius:10px;
+width:90%;
+z-index:2;
+}
+
+.booking-box label{
+color:#fff;
+font-size:14px;
+}
+
+.booking-box input,
+.booking-box select{
+background:transparent;
+border:1px solid #555;
+color:#fff;
+padding:10px;
+}
+
+.booking-box button{
+height:45px;
+font-weight:500;
+}
+/* MOBILE FIX */
+@media (max-width:768px){
+.booking-box{
+position:static;
+transform:none;
+margin-top:20px;
+}
+}
+
+/* CARD DESIGN */
+.hostel-card{
+  margin-bottom: 80px;
+border:none;
+border-radius:10px;
+overflow:hidden;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.hostel-card img{
+height:220px;
+object-fit:cover;
+}
+
+.hostel-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hostel-card h5{
+font-weight:600;
+}
+
+.hostel-card h6{
+color:#60a5fa;
+font-weight:bold;
+}
+
+/* AMENITIES SECTION */
+.amenities-section h2{
+font-weight:700;
+color:#333;
+}
+
+.amenity-card{
+background:#fff;
+padding:30px 20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.amenity-card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.amenity-icon{
+font-size:50px;
+margin-bottom:15px;
+color:#60a5fa;
+}
+
+.amenity-card h5{
+font-weight:600;
+color:#333;
+}
+
+/* CONTACT SECTION */
+.contact-section h2{
+font-weight:700;
+color:#333;
+}
+
+.contact-section h5{
+font-weight:600;
+margin-bottom:15px;
+}
+
+.contact-section p{
+color:#555;
+}
+
+.contact-section a{
+text-decoration:none;
+}
+
+.contact-section a:hover{
+color: #60a5fa;
+}
+
+/* FOOTER */
+.footer-section{
+  background:#111;
+  color:#ccc;
+  padding:50px 0 20px;
+}
+
+/* LEFT COLUMN */
+.footer-section .col-md-4:first-child{
+  text-align:left;
+}
+
+/* CENTER COLUMN */
+.footer-section .col-md-4:nth-child(2){
+  text-align:center;
+}
+
+/* RIGHT COLUMN */
+.footer-section .col-md-4:last-child{
+  padding-left:40px;
+}
+
+/* Intro (center wala) */
+.footer-section .col-md-4:first-child{
+  padding-right:40px;
+}
+
+
+/* Links (left wala) */
+.footer-section .col-md-4:nth-child(2){
+  text-align: left;
+  padding: 0 40px;
+}
+.footer-links{
+  list-style: disc;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li{
+  margin-bottom: 8px;
+}
+
+.footer-links li a{
+  text-decoration: disc;
+  color: #ccc;
+}
+
+.footer-links li a:hover{
+  color: #60a5fa;
+}
+
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .footer-section .col-md-4{
+    text-align:center !important;
+  }
+}
+.signup-btn{
+  background: #60a5fa;
+  color: #000 !important;
+  padding: 6px  15px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.signup-btn:hover{
+  background: #3b82f6;
+  color: #000 !important;
+}
+
+/* active page color  SECTION */
+.nav-link.active{
+  color: #60a5fa !important;
+}  
+.logout-btn{
+  background: #60a5fa;   /* red */
+  color: #1a1919 !important;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.logout-btn:hover{
+  background: #60a5fa;
+  color: #0f0f0f !important;
+}
+/* PROFILE DROPDOWN */
+.dropdown-menu{
+  border-radius: 10px;
+  padding: 10px 0;
+}
+
+.dropdown-item{
+  font-weight: 500;
+}
+
+.dropdown-item:hover{
+  background: #60a5fa;
+  color: #000;
+}
+
+/* MOBILE NAVBAR FIX */
+@media(max-width:768px){
+
+  .navbar-nav{
+    gap: 10px !important;
+  }
+
+  .navbar-nav .nav-item{
+    margin-left: 0 !important;
+  }
+
+  .signup-btn{
+    display:inline-block !important;
+    width:auto !important;
+    padding:8px 20px !important;
+    border-radius:25px;
+    text-align:center;
+  }
+
+  #signupNav{
+    width:auto !important;
+  }
+
+}
+.booking-msg{
+display:none;
+padding:12px;
+margin-bottom:15px;
+border-radius:10px;
+text-align:center;
+font-weight:600;
+}
+
+.booking-success{
+background:#d1fae5;
+color:#065f46;
+}
+
+.booking-error{
+background:#fee2e2;
+color:#991b1b;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+<a class="navbar-brand" href="index.html">Girls Hostel</a>
+
+<button class="navbar-toggler text-white" data-bs-toggle="collapse" data-bs-target="#menu">
+☰
+</button>
+
+<div class="collapse navbar-collapse justify-content-end" id="menu">
+<ul class="navbar-nav ms-auto gap-3">
+
+<li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+<li class="nav-item"><a class="nav-link" href="booking.html">Bookings</a></li>
+<li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+
+<li class="nav-item"><a class="nav-link" href="hostels.html">ALL Hostels</a></li>
+<li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+<li class="nav-item" id="loginNav">
+    <a class="nav-link" href="login.html">Login</a>
+</li>
+
+<li class="nav-item" id="signupNav">
+    <a class="nav-link signup-btn" href="signup.html">Signup</a>
+</li>
+
+<li class="nav-item dropdown" id="profileNav" style="display:none;">
+    
+    <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+        👤 <span id="navUserName">User</span>
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end">
+       <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+</li>
+<li class="nav-item" id="logoutNav" style="display:none;">
+</li>
+
+</ul>
+</ul>
+</div>
+</div>
+</nav>
+<!-- BOOKING MODAL -->
+
+<div class="modal fade" id="bookingModal" tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Room Booking
+</h5>
+
+<button type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<form id="popupBookingForm">
+
+<div class="mb-3">
+<label>Name</label>
+
+<input type="text"
+id="bName"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+
+<input type="email"
+id="bEmail"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Phone</label>
+
+<input type="text"
+id="bPhone"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Check In</label>
+
+<input type="date"
+id="bCheckin"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Check Out</label>
+
+<input type="date"
+id="bCheckout"
+class="form-control">
+</div>
+
+<button class="btn btn-primary w-100">
+Confirm Booking
+</button>
+
+</form>
+
+<div id="bookingMsg"
+class="mt-3 text-center fw-bold">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO SLIDER -->
+<div id="heroSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+<div class="carousel-inner">
+<div class="carousel-item active">
+<div class="hero-slide" style="background-image:url('image/hero slider.jpg');"></div>
+</div>
+<div class="carousel-item">
+<div class="hero-slide" style="background-image:url('image/rep2.avif');"></div>
+</div>
+<div class="carousel-item">
+<div class="hero-slide" style="background-image:url('image/card 1.jpg');"></div>
+</div>
+</div>
+
+<!-- HERO TEXT -->
+<div class="hero-content">
+<h1>Find Your Perfect Hostel</h1>
+<p>Safe, Comfortable & Affordable Girls Hostels in Faisalabad</p>
+<button
+class="btn btn-primary btn-custom"
+data-bs-toggle="modal"
+data-bs-target="#bookingModal">
+
+Book Now
+
+</button>
+<a href="hostels.html" class="btn btn-outline-light btn-custom">
+Explore Hostels
+</a>
+</div>
+
+<!-- BOOKING FORM -->
+<div class="booking-box container">
+
+<div class="row g-3">
+
+<!-- CHECKIN -->
+<div class="col-md-2">
+<label>Check-in</label>
+
+<input 
+type="date" 
+class="form-control"
+id="checkin">
+</div>
+
+<!-- CHECKOUT -->
+<div class="col-md-2">
+<label>Check-out</label>
+
+<input 
+type="date" 
+class="form-control"
+id="checkout">
+</div>
+
+<!-- GUESTS -->
+<div class="col-md-2">
+
+<label>Guests</label>
+
+<select class="form-control" id="guests">
+
+<option value="">Select</option>
+
+<option>1 Guest</option>
+<option>2 Guests</option>
+<option>3 Guests</option>
+<option>4 Guests</option>
+<option>5 Guests</option>
+<option>6 Guests</option>
+
+</select>
+
+</div>
+
+<!-- ROOMS -->
+<div class="col-md-2">
+
+<label>Rooms</label>
+
+<select class="form-control" id="rooms">
+
+<option value="">Select</option>
+
+<option>1 Room</option>
+<option>2 Rooms</option>
+<option>3 Rooms</option>
+</select>
+
+</div>
+
+<!-- LOCATION -->
+<div class="col-md-2">
+
+<label>Location</label>
+
+<select id="location" class="form-control">
+
+
+<option value="all">All Locations</option>
+
+<option value="near-gc-university">
+Near GC University
+</option>
+
+<option value="d-ground">
+D Ground
+</option>
+
+<option value="madina-town">
+Madina Town
+</option>
+
+<option value="jinnah-colony">
+Jinnah Colony
+</option>
+
+<option value="peoples-colony">
+Peoples Colony
+</option>
+
+<option value="satiana-road">
+Satiana Road
+</option>
+
+<option value="kohinoor-city">
+Kohinoor City
+</option>
+
+<option value="susan-road">
+Susan Road
+</option>
+
+<option value="gulberg">
+Gulberg
+</option>
+
+<option value="sargodha-road">
+Sargodha Road
+</option>
+
+<option value="eden-valley">
+Eden Valley
+</option>
+
+<option value="millat-road">
+Millat Road
+</option>
+
+<option value="abdullahpur">
+Abdullahpur
+</option>
+</select>
+
+</div>
+
+<!-- SEARCH BUTTON -->
+<div class="col-md-2">
+
+<button 
+id="searchBtn" 
+class="btn btn-primary w-100 mt-4">
+
+Search
+
+</button>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- HOSTEL CARDS -->
+<section class="container my-5">
+  <h2 class="text-center mb-5 fw-bold">Explore Top Hostels</h2>
+<div class="row g-4">
+
+<!-- 10 Hostel Cards -->
+<div class="col-md-4"><div class="card hostel-card"><img src="image/card 1.jpg" class="card-img-top"><div class="card-body"><h5>Royal Girls Hostel</h5><p>Faisalabad, Near GC University</p><h6>PKR 12,000 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/card2.jpg" class="card-img-top"><div class="card-body"><h5>Comfort Stay Hostel</h5><p>Faisalabad, D Ground</p><h6>PKR 10,000 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/card3.avif" class="card-img-top"><div class="card-body"><h5>Safe Home Hostel</h5><p>Faisalabad, Madina Town</p><h6>PKR 11,500 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/card4.avif" class="card-img-top"><div class="card-body"><h5>City Girls Hostel</h5><p>Faisalabad, Jinnah Colony</p><h6>PKR 9,500 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/card5.avif" class="card-img-top"><div class="card-body"><h5>Luxury Stay Hostel</h5><p>Faisalabad, Canal Road</p><h6>PKR 15,000 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/rep1.avif" class="card-img-top"><div class="card-body"><h5>Peace Hostel</h5><p>Faisalabad, Peoples Colony</p><h6>PKR 8,500 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/card7.avif" class="card-img-top"><div class="card-body"><h5>Green View Hostel</h5><p>Faisalabad, Satiana Road</p><h6>PKR 13,000 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/hero slider.jpg" class="card-img-top"><div class="card-body"><h5>Comfort Zone Hostel</h5><p>Faisalabad, Kohinoor City</p><h6>PKR 14,000 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+<div class="col-md-4"><div class="card hostel-card"><img src="image/rep2.avif" class="card-img-top"><div class="card-body"><h5>Smart Living Hostel</h5><p>Faisalabad, Susan Road</p><h6>PKR 12,500 / Month</h6><a href="rooms.html" class="btn btn-primary w-100">View Rooms</a></div></div></div>
+
+</div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities-section py-5 bg-light">
+<div class="container text-center">
+<h2 class="mb-5">Our Amenities</h2>
+<div class="row g-4 justify-content-center">
+<div class="col-md-3 col-6">
+<div class="amenity-card"><div class="amenity-icon">📶</div><h5>Free WiFi</h5></div>
+</div>
+<div class="col-md-3 col-6">
+<div class="amenity-card"><div class="amenity-icon">🅿️</div><h5>Free Parking</h5></div>
+</div>
+<div class="col-md-3 col-6">
+<div class="amenity-card"><div class="amenity-icon">☕</div><h5>Room Service</h5></div>
+</div>
+<div class="col-md-3 col-6">
+<div class="amenity-card"><div class="amenity-icon">🏊</div><h5>Swimming Pool</h5></div>
+</div>
+</div>
+</div>
+<!-- ABOUT SECTION -->
+<section class="about-modern py-5">
+  <h2 class="text-center mb-5 fw-bold">ABOUT US</h2>
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <!-- LEFT TEXT -->
+      <div class="col-lg-6">
+
+        
+
+        <h2 class="about-title mt-3">
+          Safe & Comfortable Girls Hostels
+        </h2>
+
+        <p class="about-text mt-3">
+          We provide verified and secure girls hostels with all modern facilities including clean rooms, WiFi, mess, and 24/7 security. Our mission is to help students find a comfortable and affordable living place near their institutes.
+        </p>
+
+        <p class="about-text">
+          Easy booking system, trusted listings, and student-friendly environment make us one of the best hostel platforms.
+        </p>
+
+        
+<button class="btn about-btn mt-3" onclick="toggleAbout()">
+  Learn More
+</button>
+
+<p id="moreAbout" class="about-extra">
+  Our hostel platform ensures safety, affordability, and verified listings.
+  We provide clean rooms, security, WiFi, mess facilities and 24/7 support for students.
+</p>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="col-lg-6 text-center">
+
+        <img src="image/card 1.jpg" class="about-img img-fluid" alt="Hostel Room">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CSS -->
+<style>
+
+.about-modern{
+  background:#f8f9fa;
+}
+
+
+
+.about-title{
+  font-size:38px;
+  font-weight:700;
+  color:#111;
+  line-height:1.3;
+}
+
+.about-text{
+  color:#666;
+  font-size:16px;
+  line-height:1.8;
+}
+
+.about-btn{
+  background:#60a5fa;
+  border:none;
+  padding:12px 30px;
+  border-radius:12px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.about-btn:hover{
+  background:#3b82f6;
+  transform:translateY(-2px);
+}
+
+.about-img{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  transition:0.3s;
+}
+
+.about-img:hover{
+  transform:scale(1.03);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .about-title{
+    font-size:28px;
+    text-align:center;
+  }
+
+  .about-text{
+    text-align:center;
+  }
+
+  .about-btn{
+    display:block;
+    margin:0 auto;
+  }
+
+}
+.about-extra{
+  display:none;
+  margin-top:15px;
+  color:#555;
+  line-height:1.7;
+}
+</style>
+
+<!-- ABOUT SECTION CSS -->
+<style>
+.about-section{
+    background:#f8f9fa;
+    padding:60px 0;
+}
+.about-section h2{
+    font-weight:700;
+    margin-bottom:20px;
+    color:#333;
+}
+.about-section p{
+    font-size:16px;
+    line-height:1.7;
+    color:#555;
+}
+.about-img-box img{
+    width:100%;
+    height:auto;
+    display:block;
+    object-fit:cover;
+    transition: transform 0.5s;
+}
+.about-img-box img:hover{
+    transform: scale(1.05);
+}
+</style>
+
+</section>
+<!-- MEDICAL SUPPORT -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="text-center fw-bold mb-5">
+24/7 Medical Support
+</h2>
+
+<div class="row g-4">
+
+<!-- CARD 1 -->
+<div class="col-md-4">
+
+<div class="card border-0 shadow-sm h-100 text-center p-4">
+
+<div style="font-size:50px;">
+👨‍⚕️
+</div>
+
+<h4 class="mt-3">
+Doctor Assistance
+</h4>
+
+<p>
+If any student feels sick, immediate doctor consultation is available.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+<div class="col-md-4">
+
+<div class="card border-0 shadow-sm h-100 text-center p-4">
+
+<div style="font-size:50px;">
+🚑
+</div>
+
+<h4 class="mt-3">
+Emergency Service
+</h4>
+
+<p>
+Emergency transport and ambulance service available anytime.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+<div class="col-md-4">
+
+<div class="card border-0 shadow-sm h-100 text-center p-4">
+
+<div style="font-size:50px;">
+🏥
+</div>
+
+<h4 class="mt-3">
+Nearby Hospitals
+</h4>
+
+<p>
+Connected with trusted hospitals and clinics in Faisalabad.
+</p>
+
+</div>
+<div class="text-center mt-4">
+
+<button
+class="btn btn-primary px-4 py-2"
+data-bs-toggle="modal"
+data-bs-target="#medicalModal">
+
+Request Medical Help
+
+</button>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- MEDICAL HELP MODAL -->
+
+<div class="modal fade"
+id="medicalModal"
+tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Medical Help Request
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<form id="medicalForm">
+
+<!-- MESSAGE -->
+<div id="medicalMsg"
+class="booking-msg">
+</div>
+
+<div class="mb-3">
+
+<label>Student Name</label>
+
+<input
+type="text"
+id="mName"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Phone Number</label>
+
+<input
+type="text"
+id="mPhone"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Problem</label>
+
+<textarea
+id="mProblem"
+class="form-control"
+rows="4"></textarea>
+
+</div>
+
+<button
+class="btn btn-primary w-100">
+
+Send Request
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- CONTACT SECTION -->
+
+<section id="contact" class="contact-modern py-5">
+  <div class="container">
+
+    <div class="contact-wrapper">
+
+      <div class="row align-items-center g-4">
+
+        <!-- LEFT TEXT -->
+        <div class="col-lg-5">
+
+          <span class="contact-tag">
+            CONTACT US
+          </span>
+
+          <h2 class="contact-title mt-3">
+            Need Help Finding a Girls Hostel?
+          </h2>
+
+          <p class="contact-text mt-3">
+            We help students find safe, affordable and comfortable hostels in Faisalabad with easy booking and verified details.
+          </p>
+
+        </div>
+<!-- RIGHT FORM -->
+        <div class="col-lg-7">
+
+          <form>
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <input type="text" class="form-control modern-input" placeholder="Your Name">
+              </div>
+
+              <div class="col-md-6">
+                <input type="email" class="form-control modern-input" placeholder="Your Email">
+              </div>
+
+              <div class="col-12">
+                <textarea class="form-control modern-input" rows="4" placeholder="Write Your Message"></textarea>
+              </div>
+
+              <div class="col-12">
+                <button type="submit" class="btn modern-btn">
+                  Send Message
+                </button>
+              </div>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CSS -->
+<style>
+
+.contact-modern{
+  background:#f8f9fa;
+}
+
+.contact-wrapper{
+  background:#fff;
+  padding:50px;
+  border-radius:20px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+.contact-tag{
+  background:#60a5fa;
+  padding:8px 18px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.contact-title{
+  font-size:40px;
+  font-weight:700;
+  color:#111;
+  line-height:1.3;
+}
+
+.contact-text{
+  color:#666;
+  font-size:16px;
+  line-height:1.8;
+}
+
+.modern-input{
+  height:55px;
+  border-radius:12px;
+  border:1px solid #ddd;
+  padding:12px 18px;
+  font-size:15px;
+  box-shadow:none !important;
+}
+
+textarea.modern-input{
+  height:auto;
+}
+
+.modern-input:focus{
+  border-color:#60a5fa;
+  box-shadow:0 0 12px rgba(250,204,21,0.3) !important;
+}
+
+.modern-btn{
+  background:#60a5fa;
+  border:none;
+  padding:14px 35px;
+  border-radius:12px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.modern-btn:hover{
+  background:#60a5fa;
+  transform:translateY(-2px);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .contact-wrapper{
+    padding:30px 20px;
+  }
+
+  .contact-title{
+    font-size:30px;
+  }
+
+}
+
+</style>
+        
+<!-- FOOTER -->
+<footer class="footer-section">
+  <div class="container-fluid px-5">
+    <div class="row justify-content-between align-items-start">
+
+      <!-- LEFT SIDE -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">Girls Hostel</h5>
+        <p>Find safe, comfortable and affordable hostels in Faisalabad. We ensure best living experience for students.</p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">Contact Info</h5>
+        <p>📍 Faisalabad, Pakistan</p>
+        <p>📞 +92 300 1234567</p>
+        <p>✉️ info@girlshostel.com</p>
+      </div>
+
+    </div>
+
+    <hr style="border-color:#444;">
+
+    <div class="text-center">
+      <p class="mb-0">© 2026 Girls Hostel Booking. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+<!-- BOOKING MODAL -->
+
+<div class="modal fade"
+id="bookingModal"
+tabindex="-1">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5 class="modal-title">
+Room Booking
+</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<form id="popupBookingForm">
+  <div id="bookingMsg" 
+  class="booking-msg">
+</div>
+<div class="mb-3">
+
+<label>Name</label>
+
+<input
+type="text"
+id="bName"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Email</label>
+
+<input
+type="email"
+id="bEmail"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Phone</label>
+
+<input
+type="text"
+id="bPhone"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Check In</label>
+
+<input
+type="date"
+id="bCheckin"
+class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>Check Out</label>
+
+<input
+type="date"
+id="bCheckout"
+class="form-control">
+
+</div>
+
+<button
+class="btn btn-primary w-100">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CHATBOT BUTTON -->
+<div id="chatbotBtn">💬</div>
+
+<!-- CHATBOT BOX -->
+<div id="chatbotBox">
+
+  <div id="chatHeader">
+    Girls Hostel Chat
+    <span id="closeChat">✖</span>
+  </div>
+
+  <div id="chatMessages">
+
+    <div class="bot-msg">
+      👋 Hello! How can I help you?
+    </div>
+
+  </div>
+
+  <div id="chatInputArea">
+
+    <input
+      type="text"
+      id="chatInput"
+      placeholder="Type message...">
+
+    <button id="sendBtn">
+      Send
+    </button>
+
+  </div>
+
+</div>
+
+<style>
+
+/* CHAT BUTTON */
+#chatbotBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:65px;
+  height:65px;
+  background:#60a5fa;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  cursor:pointer;
+  z-index:9999;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* CHAT BOX */
+#chatbotBox{
+  position:fixed;
+  bottom:100px;
+  right:20px;
+  width:320px;
+  background:#fff;
+  border-radius:15px;
+  overflow:hidden;
+  display:none;
+  z-index:9999;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+#chatHeader{
+  background:#60a5fa;
+  color:#111;
+  padding:15px;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+#closeChat{
+  cursor:pointer;
+}
+
+/* MESSAGES */
+#chatMessages{
+  height:300px;
+  overflow-y:auto;
+  padding:15px;
+  background:#f8fafc;
+}
+
+.bot-msg,
+.user-msg{
+  padding:10px 14px;
+  border-radius:12px;
+  margin-bottom:10px;
+  max-width:80%;
+  font-size:14px;
+}
+
+.bot-msg{
+  background:#e2e8f0;
+}
+
+.user-msg{
+  background:#60a5fa;
+  margin-left:auto;
+}
+
+/* INPUT AREA */
+#chatInputArea{
+  display:flex;
+  border-top:1px solid #ddd;
+}
+
+#chatInput{
+  flex:1;
+  border:none;
+  padding:12px;
+  outline:none;
+}
+
+#sendBtn{
+  border:none;
+  background:#60a5fa;
+  padding:0 20px;
+  font-weight:600;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  #chatbotBox{
+    width:90%;
+    right:5%;
+  }
+
+}
+
+</style>
+
+<script>
+
+// OPEN CHAT
+document.getElementById("chatbotBtn")
+.addEventListener("click", function(){
+
+  document.getElementById("chatbotBox")
+  .style.display = "block";
+
+});
+
+// CLOSE CHAT
+document.getElementById("closeChat")
+.addEventListener("click", function(){
+
+  document.getElementById("chatbotBox")
+  .style.display = "none";
+
+});
+
+// SEND MESSAGE
+document.getElementById("sendBtn")
+.addEventListener("click", sendMessage);
+
+function sendMessage(){
+
+  let input =
+  document.getElementById("chatInput");
+
+  let message =
+  input.value.trim();
+
+  if(message === "") return;
+
+  let chatMessages =
+  document.getElementById("chatMessages");
+
+  // USER MESSAGE
+  chatMessages.innerHTML += `
+    <div class="user-msg">
+      ${message}
+    </div>
+  `;
+
+  // BOT REPLY
+  let reply = "Sorry, I didn't understand.";
+
+  if(message.toLowerCase().includes("price")){
+reply = "Room prices start from PKR 8,500 to PKR 16,000.";
+}
+
+  else if(message.toLowerCase().includes("room")){
+    reply = "We have deluxe, shared and single rooms available.";
+  }
+
+
+  else if(message.toLowerCase().includes("location")){
+    reply = "Hostels available in D Ground, Madina Town & Kohinoor.";
+  }
+
+  else if(message.toLowerCase().includes("contact")){
+    reply = "You can contact us at +92 300 1234567.";
+  }
+
+  setTimeout(()=>{
+
+    chatMessages.innerHTML += `
+      <div class="bot-msg">
+        ${reply}
+      </div>
+    `;
+
+    chatMessages.scrollTop =
+    chatMessages.scrollHeight;
+
+  },500);
+
+  input.value = "";
+
+}
+
+</script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
